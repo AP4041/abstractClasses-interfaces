@@ -1,0 +1,49 @@
+import java.util.ArrayList;
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("=== Media Playback System ===\n");
+        
+        // ایجاد لیستی از Playable (اینترفیس)
+        ArrayList<Playable> mediaPlayers = new ArrayList<>();
+        
+        // اضافه کردن پخش‌کننده‌های مختلف به لیست
+        mediaPlayers.add(new MusicPlayer());
+        mediaPlayers.add(new VideoPlayer());
+        
+        System.out.println("=== Playing all media ===");
+        // پخش همه با یک حلقه
+        for (Playable player : mediaPlayers) {
+            player.play();
+        }
+        
+        System.out.println("\n=== Stopping all media ===");
+        // توقف همه با یک حلقه
+        for (Playable player : mediaPlayers) {
+            player.stop();
+        }
+        
+        // استفاده از قابلیت‌های خاص هر کلاس
+        System.out.println("\n=== Using specific features ===");
+        MusicPlayer mp3 = new MusicPlayer();
+        mp3.play();
+        mp3.setVolume(80);
+        mp3.stop();
+        
+        VideoPlayer vp = new VideoPlayer();
+        vp.play();
+        vp.setResolution(1920, 1080);
+        vp.stop();
+        
+        // نمایش قدرت اینترفیس با چندریختی
+        System.out.println("\n=== Polymorphism Example ===");
+        Playable item1 = new MusicPlayer();
+        Playable item2 = new VideoPlayer();
+        
+        System.out.print("Item 1: ");
+        item1.play();
+        
+        System.out.print("Item 2: ");
+        item2.play();
+    }
+}
