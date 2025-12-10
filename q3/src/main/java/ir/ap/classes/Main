@@ -1,0 +1,39 @@
+import java.util.ArrayList;
+
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("=== Online Shop Payment System ===\n");
+        
+        // ایجاد لیستی از پرداخت‌ها
+        ArrayList<Payment> payments = new ArrayList<>();
+        
+        // اضافه کردن انواع پرداخت
+        payments.add(new CreditCardPayment(1500000, "1234567812345678", "123"));
+        payments.add(new CashOnDelivery(750000, "No. 15, Bahar St, Tehran"));
+        payments.add(new CreditCardPayment(200000, "8765432187654321", "456"));
+        
+        System.out.println("=== Processing all payments ===");
+        // پردازش همه پرداخت‌ها
+        for (Payment payment : payments) {
+            payment.process();
+        }
+        
+        // استفاده از اینترفیس SecureTransaction
+        System.out.println("\n=== Secure Transactions ===");
+        SecureTransaction securePayment = new CreditCardPayment(500000, "1111222233334444", "789");
+        if (securePayment.authenticate()) {
+            System.out.println("Transaction can proceed securely");
+        }
+        
+        // نمایش چندریختی
+        System.out.println("\n=== Polymorphism Example ===");
+        Payment p1 = new CreditCardPayment(100000, "5555666677778888", "321");
+        Payment p2 = new CashOnDelivery(300000, "No. 30, Azadi St, Isfahan");
+        
+        System.out.print("Payment 1: ");
+        p1.process();
+        
+        System.out.print("\nPayment 2: ");
+        p2.process();
+    }
+}

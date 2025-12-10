@@ -1,0 +1,22 @@
+public class Main {
+    public static void main(String[] args) {
+        System.out.println("=== Employee Management System ===\n");
+        
+        FullTimeEmployee fullTimeEmp = new FullTimeEmployee("Ali Rezaei", "FT001", 5000000);
+        fullTimeEmp.displayFullInfo();
+        
+        HourlyEmployee hourlyEmp = new HourlyEmployee("Maryam Mohammadi", "HE001", 50000, 160);
+        hourlyEmp.displayFullInfo();
+        
+        System.out.println("\n=== Using Polymorphism ===");
+        Employee emp1 = new FullTimeEmployee("Hassan Ahmadi", "FT002", 6000000);
+        Employee emp2 = new HourlyEmployee("Fatemeh Karimi", "HE002", 45000, 120);
+        
+        emp1.displayInfo();
+        System.out.println("Salary: " + emp1.calculateSalary());
+        System.out.println("-------------------");
+        
+        emp2.displayInfo();
+        System.out.println("Salary: " + emp2.calculateSalary());
+    }
+}
